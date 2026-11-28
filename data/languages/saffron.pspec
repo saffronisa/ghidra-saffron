@@ -1,32 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <processor_spec>
-  <programcounter register="PC_FULL"/>
+  <programcounter register="pc"/>
 
-  <!-- <volatile outputop="write" inputop="read">
-    <range space="RAM" first="0x0" last="0x20"/>
-  </volatile> -->
-
+  <!-- Yardland platform (docs/memory-map.md). The firmware image is loaded at
+       0x000F0000 and the CPU resets there with r2 (SP) = 0x0000FFFF. -->
   <default_symbols>
-    <!-- We'd like to designate the following as entry point vectors by using the attributes
-    `entry="true" type="code_ptr"`, but that doesn't work properly. Because the PC is three bytes
-    Ghidra expects these vectors to be three bytes, but they are actually only two bytes in ROM
-    (the 65816 always assumes that the highest byte is zero).
-    You must add the entry points manually, or rely on a loader or scripts to set them up. -->
-    <symbol name="VEC_IRQ_EMULATION" address="FFFE"/>
-    <symbol name="VEC_RESET_EMULATION" address="FFFC"/>
-    <symbol name="VEC_NMI_EMULATION" address="FFFA"/>
-    <symbol name="VEC_ABORT_EMULATION" address="FFF8"/>
-    <symbol name="VEC_COP_EMULATION" address="FFF4"/>
-    <symbol name="VEC_IRQ_NATIVE" address="FFEE"/>
-    <symbol name="VEC_NMI_NATIVE" address="FFEA"/>
-    <symbol name="VEC_ABORT_NATIVE" address="FFE8"/>
-    <symbol name="VEC_BRK_NATIVE" address="FFE6"/>
-    <symbol name="VEC_COP_NATIVE" address="FFE4"/>
+    <symbol name="RESET"        address="ram:0x000f0000" entry="true"/>
+    <symbol name="VECTOR_TABLE" address="ram:0x00ffe000"/>
+    <symbol name="TRAP_FRAME"   address="ram:0x00fff000"/>
   </default_symbols>
 
-  <!--
-  <default_memory_blocks>
-  </default_memory_blocks>
-  -->
+  <register_data>
+    <register name="r0" hidden="true"/>
+  </register_data>
 </processor_spec>

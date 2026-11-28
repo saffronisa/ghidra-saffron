@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <language_definitions>
-
+  <!-- Saffron ISA 2026.6.2: 64-bit little-endian VLIW, 256-bit bundles.
+       Each Ghidra instruction is one 32-byte bundle (see saffron.slaspec). -->
   <language processor="Saffron"
             endian="little"
             size="64"
@@ -9,9 +10,8 @@
             version="1.0"
             slafile="saffron.sla"
             processorspec="saffron.pspec"
-            id="saffron:LE:64:default">
-    <description>Saffron ISA</description>
+            id="Saffron:LE:64:default">
+    <description>Saffron ISA 2026.6.2 (64-bit VLIW, 256-bit bundles)</description>
     <compiler name="default" spec="saffron.cspec" id="default"/>
   </language>
-
 </language_definitions>

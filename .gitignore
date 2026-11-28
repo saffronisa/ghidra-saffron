@@ -1,3 +1,6 @@
 *.sla
 *.pdf
 *.sublime-*
+test/out/
+__pycache__/
+*.lock
