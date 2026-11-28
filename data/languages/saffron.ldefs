@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<language_definitions>
+
+  <language processor="Saffron"
+            endian="little"
+            size="64"
+            variant="default"
+            version="1.0"
+            slafile="saffron.sla"
+            processorspec="saffron.pspec"
+            id="saffron:LE:64:default">
+    <description>Saffron ISA</description>
+    <compiler name="default" spec="saffron.cspec" id="default"/>
+  </language>
+
+</language_definitions>
